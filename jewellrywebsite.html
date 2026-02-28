@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesoro – Luxury Jewelry Pakistan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gold:#C9A84C;
+  --gold-light:#E8C97A;
+  --gold-dark:#A07830;
+  --cream:#FAF6EE;
+  --dark:#1A1410;
+  --text:#3D3020;
+  --border:rgba(201,168,76,0.25);
+  --glass:rgba(250,246,238,0.06);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Jost',sans-serif;background:var(--dark);color:var(--cream);overflow-x:hidden}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:3px}
+
+/* ── CURSOR ── */
+.cursor{width:12px;height:12px;border-radius:50%;background:var(--gold);position:fixed;pointer-events:none;z-index:9999;transition:transform .15s ease,opacity .2s;mix-blend-mode:difference}
+.cursor-ring{width:36px;height:36px;border-radius:50%;border:1px solid var(--gold);position:fixed;pointer-events:none;z-index:9998;transition:transform .35s ease,opacity .2s}
+
+/* ══════════════════════════════
+   NAVBAR
+══════════════════════════════ */
+nav{position:fixed;top:0;left:0;width:100%;z-index:1000;transition:all .4s ease;padding:0 5%}
+nav.scrolled{background:rgba(26,20,16,.97);backdrop-filter:blur(16px);box-shadow:0 2px 30px rgba(0,0,0,.5)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:300;letter-spacing:.15em;color:var(--gold);text-decoration:none;position:relative}
+.logo span{color:var(--cream)}
+.logo::after{content:'✦';font-size:.6rem;position:absolute;top:6px;right:-14px;color:var(--gold-light)}
+
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);text-decoration:none;position:relative;opacity:.85;transition:opacity .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width .35s ease}
+.nav-links a:hover{opacity:1}
+.nav-links a:hover::after{width:100%}
+
+.nav-icons{display:flex;align-items:center;gap:1.4rem}
+.nav-icons button{background:none;border:none;cursor:pointer;color:var(--cream);opacity:.85;transition:opacity .3s,color .3s;font-size:1.1rem;position:relative}
+.nav-icons button:hover{opacity:1;color:var(--gold)}
+.cart-badge{position:absolute;top:-8px;right:-8px;background:var(--gold);color:var(--dark);font-size:.6rem;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:600;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--cream);transition:all .3s ease}
+
+.mobile-menu{position:fixed;top:0;left:-100%;width:80%;max-width:320px;height:100vh;background:rgba(26,20,16,.98);backdrop-filter:blur(20px);z-index:999;transition:left .45s cubic-bezier(.77,0,.175,1);padding:100px 2rem 2rem;border-right:1px solid var(--border)}
+.mobile-menu.open{left:0}
+.mobile-menu ul{list-style:none;display:flex;flex-direction:column;gap:1.6rem}
+.mobile-menu ul a{font-size:1.1rem;letter-spacing:.08em;color:var(--cream);text-decoration:none;display:block;border-bottom:1px solid var(--border);padding-bottom:1rem;transition:color .3s,padding-left .3s}
+.mobile-menu ul a:hover{color:var(--gold);padding-left:.5rem}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:998;opacity:0;pointer-events:none;transition:opacity .3s}
+.overlay.show{opacity:1;pointer-events:all}
+
+/* ══════════════════════════════
+   HERO SLIDER
+══════════════════════════════ */
+.hero{position:relative;height:100vh;min-height:600px;overflow:hidden}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;display:flex;align-items:center;justify-content:center}
+.slide.active{opacity:1}
+.slide-bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.06);transition:transform 8s ease}
+.slide.active .slide-bg{transform:scale(1)}
+
+/* Gradient hero bgs using CSS art */
+.slide:nth-child(1) .slide-bg{background:radial-gradient(ellipse at 30% 50%,#4a3520 0%,#1A1410 60%),url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=1600&q=80') center/cover}
+.slide:nth-child(2) .slide-bg{background:radial-gradient(ellipse at 70% 40%,#3d2a18 0%,#0d0b08 60%),url('https://images.unsplash.com/photo-1573408301185-9519f94816ca?w=1600&q=80') center/cover}
+.slide:nth-child(3) .slide-bg{background:radial-gradient(ellipse at 50% 60%,#2a1e12 0%,#131010 60%),url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=1600&q=80') center/cover}
+.slide:nth-child(4) .slide-bg{background:radial-gradient(ellipse at 20% 50%,#3a2416 0%,#1a1208 60%),url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=1600&q=80') center/cover}
+.slide:nth-child(5) .slide-bg{background:radial-gradient(ellipse at 60% 30%,#4a3020 0%,#100e0c 60%),url('https://images.unsplash.com/photo-1602173574767-37ac01994b2a?w=1600&q=80') center/cover}
+
+.slide::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(26,20,16,.75) 0%,rgba(26,20,16,.2) 100%);z-index:1}
+
+.slide-content{position:relative;z-index:2;text-align:center;padding:0 2rem}
+.slide-subtitle{font-size:.75rem;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem;opacity:0;transform:translateY(20px);transition:all .8s ease .3s}
+.slide.active .slide-subtitle{opacity:1;transform:translateY(0)}
+.slide-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,6vw,5.5rem);font-weight:300;line-height:1.1;margin-bottom:1.4rem;opacity:0;transform:translateY(30px);transition:all .9s ease .5s}
+.slide.active .slide-title{opacity:1;transform:translateY(0)}
+.slide-title em{color:var(--gold);font-style:italic}
+.slide-desc{font-size:.9rem;letter-spacing:.04em;opacity:.75;max-width:500px;margin:0 auto 2.4rem;opacity:0;transform:translateY(20px);transition:all .8s ease .7s}
+.slide.active .slide-desc{opacity:.75;transform:translateY(0)}
+
+.btn-gold{display:inline-block;padding:.9rem 2.8rem;border:1px solid var(--gold);color:var(--gold);text-decoration:none;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase;position:relative;overflow:hidden;transition:color .4s ease;opacity:0;transform:translateY(15px);transition:opacity .6s ease .9s,transform .6s ease .9s}
+.slide.active .btn-gold{opacity:1;transform:translateY(0)}
+.btn-gold::before{content:'';position:absolute;inset:0;background:var(--gold);transform:translateX(-101%);transition:transform .4s ease}
+.btn-gold:hover{color:var(--dark)}
+.btn-gold:hover::before{transform:translateX(0)}
+.btn-gold span{position:relative;z-index:1}
+
+.hero-dots{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;gap:.7rem;z-index:10}
+.dot{width:28px;height:2px;background:rgba(255,255,255,.3);cursor:pointer;transition:all .3s ease;border:none}
+.dot.active{background:var(--gold);width:48px}
+.hero-arrows{position:absolute;bottom:50%;transform:translateY(50%);width:100%;display:flex;justify-content:space-between;padding:0 2rem;z-index:10}
+.arrow-btn{background:rgba(201,168,76,.12);border:1px solid var(--border);color:var(--cream);width:48px;height:48px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .3s ease;font-size:1.1rem}
+.arrow-btn:hover{background:var(--gold);color:var(--dark)}
+
+/* ══════════════════════════════
+   SECTIONS COMMON
+══════════════════════════════ */
+section{padding:6rem 5%}
+.section-tag{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:.8rem}
+.section-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,3rem);font-weight:300;line-height:1.2;margin-bottom:.5rem}
+.section-title em{color:var(--gold);font-style:italic}
+.section-divider{width:50px;height:1px;background:var(--gold);margin:1.2rem 0 2.5rem}
+.section-header-center{text-align:center}
+.section-header-center .section-divider{margin:1.2rem auto 2.5rem}
+
+/* reveal animations */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-40px);transition:opacity .8s ease,transform .8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(40px);transition:opacity .8s ease,transform .8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* ══════════════════════════════
+   FEATURED PRODUCTS
+══════════════════════════════ */
+.products-section{background:var(--dark)}
+.products-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.5rem}
+.product-card{background:rgba(255,255,255,.03);border:1px solid var(--border);overflow:hidden;cursor:pointer;transition:border-color .3s;position:relative}
+.product-card:hover{border-color:var(--gold)}
+
+.product-img-wrap{position:relative;overflow:hidden;aspect-ratio:3/4}
+.product-img-wrap img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease,opacity .4s ease}
+.product-img-wrap .img-hover{position:absolute;inset:0;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.product-card:hover .img-hover{opacity:1}
+.product-card:hover .product-img-wrap img{transform:scale(1.07)}
+
+.product-actions{position:absolute;bottom:0;left:0;right:0;padding:1rem;display:flex;flex-direction:column;align-items:center;gap:.6rem;transform:translateY(100%);transition:transform .4s ease;background:linear-gradient(to top,rgba(26,20,16,.9),transparent)}
+.product-card:hover .product-actions{transform:translateY(0)}
+.add-cart-btn{width:100%;padding:.7rem;background:var(--gold);color:var(--dark);border:none;font-size:.73rem;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .3s;font-family:'Jost',sans-serif}
+.add-cart-btn:hover{background:var(--gold-light)}
+.wishlist-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--cream);width:36px;height:36px;cursor:pointer;font-size:.9rem;transition:all .3s}
+.wishlist-btn:hover{background:var(--gold);border-color:var(--gold);color:var(--dark)}
+
+.product-info{padding:1.2rem}
+.product-tag{font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:.3rem}
+.product-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.5rem;font-weight:400}
+.product-price{font-size:.9rem;color:var(--gold)}
+.price-old{text-decoration:line-through;opacity:.5;font-size:.8rem;margin-right:.5rem}
+
+/* 3D tilt */
+.tilt{transform-style:preserve-3d;transform:perspective(1000px)}
+
+/* toast popup */
+.toast{position:fixed;bottom:2rem;right:2rem;background:var(--gold);color:var(--dark);padding:1rem 1.5rem;font-size:.8rem;letter-spacing:.06em;z-index:9999;transform:translateX(120%);transition:transform .4s cubic-bezier(.175,.885,.32,1.275);display:flex;align-items:center;gap:.7rem}
+.toast.show{transform:translateX(0)}
+
+/* ══════════════════════════════
+   GALLERY
+══════════════════════════════ */
+.gallery-section{background:#111009}
+.masonry{columns:2;column-gap:1rem}
+@media(min-width:600px){.masonry{columns:3}}
+@media(min-width:900px){.masonry{columns:4}}
+@media(min-width:1200px){.masonry{columns:5}}
+.masonry-item{break-inside:avoid;margin-bottom:1rem;overflow:hidden;cursor:pointer;position:relative}
+.masonry-item img{width:100%;display:block;transition:transform .5s ease,filter .4s ease}
+.masonry-item::after{content:'🔍';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:1.5rem;background:rgba(201,168,76,.2);opacity:0;transition:opacity .4s}
+.masonry-item:hover img{transform:scale(1.05) rotate(0.5deg);filter:brightness(1.1)}
+.masonry-item:hover::after{opacity:1}
+
+/* Lightbox */
+.lightbox{position:fixed;inset:0;background:rgba(10,8,6,.97);z-index:9990;display:none;align-items:center;justify-content:center;padding:2rem}
+.lightbox.open{display:flex}
+.lightbox-img{max-width:90vw;max-height:85vh;object-fit:contain;animation:zoomIn .4s ease}
+@keyframes zoomIn{from{transform:scale(.8);opacity:0}to{transform:scale(1);opacity:1}}
+.lb-close{position:absolute;top:1.5rem;right:1.5rem;background:none;border:1px solid var(--border);color:var(--cream);width:40px;height:40px;cursor:pointer;font-size:1.2rem;transition:all .3s}
+.lb-close:hover{background:var(--gold);color:var(--dark)}
+.lb-arrow{position:absolute;top:50%;transform:translateY(-50%);background:rgba(201,168,76,.15);border:1px solid var(--border);color:var(--cream);width:44px;height:44px;cursor:pointer;font-size:1.1rem;transition:all .3s}
+.lb-arrow:hover{background:var(--gold);color:var(--dark)}
+.lb-prev{left:1.5rem}
+.lb-next{right:1.5rem}
+
+/* ══════════════════════════════
+   CATEGORIES
+══════════════════════════════ */
+.categories-section{background:var(--dark)}
+.categories-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem}
+.cat-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:2/3}
+.cat-card-bg{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform .6s ease}
+.cat-card::before{content:'';position:absolute;inset:0;background:linear-gradient(to top,rgba(26,20,16,.9) 0%,rgba(26,20,16,.2) 60%);z-index:1;transition:all .4s ease}
+.cat-card:hover .cat-card-bg{transform:scale(1.08)}
+.cat-card:hover::before{background:linear-gradient(to top,rgba(26,20,16,.85) 0%,rgba(201,168,76,.08) 100%)}
+.cat-card-content{position:absolute;bottom:0;left:0;right:0;z-index:2;padding:1.5rem;transform:translateY(8px);transition:transform .4s ease}
+.cat-card:hover .cat-card-content{transform:translateY(0)}
+.cat-name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:.3rem}
+.cat-count{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);opacity:.8}
+.cat-arrow{display:inline-block;margin-top:.7rem;color:var(--gold);font-size.9rem;transition:transform .3s}
+.cat-card:hover .cat-arrow{transform:translateX(6px)}
+
+.cat-card:nth-child(1) .cat-card-bg{background:url('https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?w=600&q=75') center/cover}
+.cat-card:nth-child(2) .cat-card-bg{background:url('https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?w=600&q=75') center/cover}
+.cat-card:nth-child(3) .cat-card-bg{background:url('https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=600&q=75') center/cover}
+.cat-card:nth-child(4) .cat-card-bg{background:url('https://images.unsplash.com/photo-1611652022419-a9419f74343d?w=600&q=75') center/cover}
+.cat-card:nth-child(5) .cat-card-bg{background:url('https://images.unsplash.com/photo-1573408301185-9519f94816ca?w=600&q=75') center/cover}
+
+/* ══════════════════════════════
+   SPECIAL OFFER
+══════════════════════════════ */
+.offer-section{background:linear-gradient(135deg,#1a1008,#2a1a08,#1a1008);position:relative;overflow:hidden;text-align:center}
+.offer-section::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C9A84C' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.offer-badge{display:inline-block;padding:.5rem 1.8rem;border:1px solid var(--gold);color:var(--gold);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:1.5rem;animation:badgePulse 2.5s ease infinite}
+@keyframes badgePulse{0%,100%{box-shadow:0 0 0 0 rgba(201,168,76,.3)}50%{box-shadow:0 0 0 12px rgba(201,168,76,0)}}
+.offer-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,5vw,4rem);font-weight:300;margin-bottom:1rem}
+.offer-discount{font-size:clamp(3rem,8vw,7rem);font-family:'Cormorant Garamond',serif;font-weight:600;color:var(--gold);line-height:1;display:block;margin:.5rem 0}
+.offer-desc{font-size:.85rem;letter-spacing:.05em;opacity:.7;max-width:500px;margin:0 auto 2.5rem}
+.offer-timer{display:flex;gap:1.5rem;justify-content:center;margin:2rem 0}
+.timer-unit{text-align:center}
+.timer-num{font-family:'Cormorant Garamond',serif;font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1;display:block}
+.timer-label{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;opacity:.6}
+
+/* ══════════════════════════════
+   MAP SECTION
+══════════════════════════════ */
+.map-section{background:#0e0c09;padding:6rem 5%}
+.map-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center}
+@media(max-width:768px){.map-grid{grid-template-columns:1fr}}
+.map-wrap{overflow:hidden;border:1px solid var(--border)}
+.map-wrap iframe{width:100%;height:400px;display:block;filter:grayscale(.7) invert(1) hue-rotate(190deg) brightness(.7) contrast(1.1)}
+.store-info{display:flex;flex-direction:column;gap:1.8rem}
+.info-item{display:flex;gap:1rem;align-items:flex-start}
+.info-icon{color:var(--gold);font-size:1.1rem;margin-top:2px;flex-shrink:0}
+.info-label{font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);opacity:.8;margin-bottom:.3rem}
+.info-text{font-size:.88rem;line-height:1.7;opacity:.8}
+
+/* ══════════════════════════════
+   NEWSLETTER
+══════════════════════════════ */
+.newsletter-section{background:var(--dark);text-align:center}
+.newsletter-form{display:flex;max-width:500px;margin:0 auto;border:1px solid var(--border);overflow:hidden}
+.newsletter-form input{flex:1;background:transparent;border:none;outline:none;padding:1rem 1.5rem;color:var(--cream);font-family:'Jost',sans-serif;font-size:.85rem}
+.newsletter-form input::placeholder{opacity:.4;color:var(--cream)}
+.newsletter-form input:focus{background:rgba(201,168,76,.04)}
+.newsletter-form button{padding:1rem 2rem;background:var(--gold);color:var(--dark);border:none;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .3s;font-family:'Jost',sans-serif;white-space:nowrap}
+.newsletter-form button:hover{background:var(--gold-light)}
+.newsletter-note{font-size:.72rem;opacity:.45;margin-top:1rem;letter-spacing:.04em}
+
+/* ══════════════════════════════
+   FOOTER
+══════════════════════════════ */
+footer{background:#0d0b08;border-top:1px solid var(--border);padding:4rem 5% 2rem}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:3rem}
+@media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.footer-grid{grid-template-columns:1fr}}
+.footer-brand .logo{display:inline-block;margin-bottom:1rem;font-size:1.6rem}
+.footer-brand p{font-size:.82rem;opacity:.55;line-height:1.8;max-width:260px}
+.footer-col h4{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;letter-spacing:.1em;color:var(--gold);margin-bottom:1.2rem}
+.footer-col ul{list-style:none;display:flex;flex-direction:column;gap:.7rem}
+.footer-col ul a{font-size:.8rem;color:var(--cream);opacity:.55;text-decoration:none;transition:all .3s;display:inline-block}
+.footer-col ul a:hover{opacity:1;color:var(--gold);transform:translateX(4px)}
+.social-links{display:flex;gap:.8rem;margin-top:1.5rem}
+.social-btn{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--cream);opacity:.6;font-size:.85rem;transition:all .35s;text-decoration:none}
+.social-btn:hover{border-color:var(--gold);color:var(--gold);opacity:1;transform:translateY(-3px)}
+.footer-bottom{border-top:1px solid var(--border);padding-top:2rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.footer-bottom p{font-size:.74rem;opacity:.4;letter-spacing:.04em}
+.payment-icons{display:flex;gap:.8rem}
+.payment-icon{background:rgba(255,255,255,.06);padding:.3rem .6rem;font-size:.65rem;letter-spacing:.08em;color:var(--cream);opacity:.5;border:1px solid var(--border)}
+
+/* ══════════════════════════════
+   PRODUCT PAGE
+══════════════════════════════ */
+.page{display:none;position:fixed;inset:0;background:var(--dark);z-index:500;overflow-y:auto}
+.page.open{display:block}
+.page-nav{position:sticky;top:0;background:rgba(26,20,16,.97);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:.8rem 5%;display:flex;align-items:center;gap:1rem;z-index:10}
+.back-btn{background:none;border:none;color:var(--gold);cursor:pointer;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;display:flex;align-items:center;gap:.5rem;transition:gap .3s}
+.back-btn:hover{gap:.8rem}
+
+.product-detail{padding:4rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:4rem}
+@media(max-width:768px){.product-detail{grid-template-columns:1fr}}
+.product-gallery{display:flex;flex-direction:column;gap:1rem}
+.main-img{width:100%;aspect-ratio:1;object-fit:cover;border:1px solid var(--border)}
+.thumb-strip{display:flex;gap:.7rem}
+.thumb{width:70px;height:70px;object-fit:cover;cursor:pointer;border:2px solid transparent;transition:border-color .3s;opacity:.6;transition:all .3s}
+.thumb.active,.thumb:hover{border-color:var(--gold);opacity:1}
+.product-detail-info h1{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;margin-bottom:.5rem}
+.product-detail-price{font-size:1.5rem;color:var(--gold);margin:1rem 0}
+.product-detail-desc{font-size:.85rem;line-height:1.9;opacity:.7;margin-bottom:2rem}
+.size-selector,.qty-selector{margin-bottom:1.5rem}
+.selector-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-bottom:.7rem;display:block}
+.size-options{display:flex;gap:.5rem;flex-wrap:wrap}
+.size-opt{padding:.45rem 1rem;border:1px solid var(--border);background:transparent;color:var(--cream);cursor:pointer;font-size:.8rem;transition:all .3s;font-family:'Jost',sans-serif}
+.size-opt:hover,.size-opt.selected{border-color:var(--gold);color:var(--gold)}
+.qty-wrap{display:flex;align-items:center;gap:1rem}
+.qty-btn{background:none;border:1px solid var(--border);color:var(--cream);width:36px;height:36px;cursor:pointer;font-size:1.1rem;transition:all .3s}
+.qty-btn:hover{border-color:var(--gold);color:var(--gold)}
+.qty-input{width:50px;text-align:center;background:transparent;border:1px solid var(--border);color:var(--cream);padding:.4rem;font-family:'Jost',sans-serif}
+.add-full-btn{width:100%;padding:1.1rem;background:var(--gold);color:var(--dark);border:none;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:background .3s;font-family:'Jost',sans-serif;margin-bottom:1rem}
+.add-full-btn:hover{background:var(--gold-light)}
+
+/* ══════════════════════════════
+   CART PAGE
+══════════════════════════════ */
+.cart-content{padding:4rem 5%;max-width:1100px;margin:0 auto}
+.cart-grid{display:grid;grid-template-columns:1fr 380px;gap:3rem}
+@media(max-width:768px){.cart-grid{grid-template-columns:1fr}}
+.cart-items-list{display:flex;flex-direction:column;gap:1rem}
+.cart-item{display:grid;grid-template-columns:100px 1fr auto;gap:1.2rem;align-items:center;padding:1.2rem;border:1px solid var(--border);transition:all .4s ease}
+.cart-item.removing{opacity:0;transform:translateX(-30px)}
+.cart-item img{width:100%;height:100%;object-fit:cover;aspect-ratio:1}
+.cart-item-name{font-family:'Cormorant Garamond',serif;font-size:1.1rem;margin-bottom:.3rem}
+.cart-item-price{color:var(--gold);font-size:.9rem}
+.cart-remove{background:none;border:none;color:rgba(255,255,255,.3);cursor:pointer;font-size:.9rem;transition:color .3s;padding:.3rem}
+.cart-remove:hover{color:#e74c3c}
+.order-summary{background:rgba(255,255,255,.03);border:1px solid var(--border);padding:2rem;align-self:start;position:sticky;top:100px}
+.summary-row{display:flex;justify-content:space-between;margin-bottom:.8rem;font-size:.85rem;opacity:.8}
+.summary-total{display:flex;justify-content:space-between;font-family:'Cormorant Garamond',serif;font-size:1.4rem;border-top:1px solid var(--border);padding-top:1rem;margin-top:1rem}
+.checkout-btn{width:100%;padding:1.1rem;background:var(--gold);color:var(--dark);border:none;font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;transition:all .4s;font-family:'Jost',sans-serif;margin-top:1.5rem}
+.checkout-btn:hover{background:var(--gold-light);box-shadow:0 0 25px rgba(201,168,76,.35)}
+
+/* ══════════════════════════════
+   SEARCH OVERLAY
+══════════════════════════════ */
+.search-overlay{position:fixed;inset:0;background:rgba(10,8,6,.97);z-index:2000;display:none;align-items:flex-start;justify-content:center;padding-top:15vh}
+.search-overlay.open{display:flex}
+.search-inner{width:90%;max-width:600px}
+.search-input-wrap{border-bottom:1px solid var(--gold);display:flex;align-items:center;padding:.5rem 0}
+.search-input-wrap input{flex:1;background:transparent;border:none;outline:none;font-family:'Cormorant Garamond',serif;font-size:2rem;color:var(--cream);font-weight:300}
+.search-input-wrap input::placeholder{color:rgba(255,255,255,.2)}
+.search-close{background:none;border:none;color:var(--cream);font-size:1.5rem;cursor:pointer;opacity:.5;transition:opacity .3s}
+.search-close:hover{opacity:1}
+.search-hint{font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;opacity:.35;margin-top:1.5rem}
+
+/* ══════════════════════════════
+   LOADING SCREEN
+══════════════════════════════ */
+.loader{position:fixed;inset:0;background:var(--dark);z-index:9995;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:2rem}
+.loader-logo{font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;letter-spacing:.2em;color:var(--gold);animation:logoFade 1.5s ease forwards}
+@keyframes logoFade{0%{opacity:0;transform:scale(.95)}100%{opacity:1;transform:scale(1)}}
+.loader-bar{width:200px;height:1px;background:rgba(255,255,255,.1);position:relative;overflow:hidden}
+.loader-bar::after{content:'';position:absolute;top:0;left:-100%;height:100%;width:100%;background:var(--gold);animation:loadBar 1.8s ease forwards .5s}
+@keyframes loadBar{to{left:0}}
+.loader.hide{opacity:0;pointer-events:none;transition:opacity .5s ease .3s}
+
+/* ══════════════════════════════
+   GOLDEN ORNAMENT
+══════════════════════════════ */
+.ornament{display:flex;align-items:center;gap:1rem;margin-bottom:2rem}
+.ornament-line{flex:1;height:1px;background:linear-gradient(to right,transparent,var(--border))}
+.ornament-center{color:var(--gold);font-size:.7rem;letter-spacing:.2em;white-space:nowrap}
+
+/* ══════════════════════════════
+   RESPONSIVE
+══════════════════════════════ */
+@media(max-width:960px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+}
+@media(max-width:600px){
+  section{padding:4rem 4%}
+  .products-grid{grid-template-columns:repeat(2,1fr);gap:.8rem}
+  .categories-grid{grid-template-columns:repeat(2,1fr)}
+  .categories-grid .cat-card:last-child{grid-column:1/-1}
+  .hero-arrows{padding:0 .8rem}
+  .arrow-btn{width:38px;height:38px}
+  .offer-timer{gap:.8rem}
+  .newsletter-form{flex-direction:column}
+  .newsletter-form button{padding:.9rem}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="loader" id="loader">
+  <div class="loader-logo">TESORO</div>
+  <div class="loader-bar"></div>
+</div>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- MOBILE OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMobile()"></div>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <ul>
+    <li><a href="#products" onclick="closeMobile()">Rings</a></li>
+    <li><a href="#products" onclick="closeMobile()">Earrings</a></li>
+    <li><a href="#products" onclick="closeMobile()">Pendants</a></li>
+    <li><a href="#products" onclick="closeMobile()">Bracelets</a></li>
+    <li><a href="#products" onclick="closeMobile()">Sets</a></li>
+  </ul>
+</div>
+
+<!-- SEARCH OVERLAY -->
+<div class="search-overlay" id="searchOverlay">
+  <div class="search-inner">
+    <div class="search-input-wrap">
+      <input type="text" placeholder="Search for jewelry…" id="searchInput">
+      <button class="search-close" onclick="toggleSearch()">✕</button>
+    </div>
+    <p class="search-hint">Try: Gold Rings, Pearl Necklace, Diamond Sets</p>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✦ Added to cart</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#" class="logo" onclick="showHome()">TESORO<span>.</span></a>
+    <ul class="nav-links">
+      <li><a href="#products">Rings</a></li>
+      <li><a href="#products">Earrings</a></li>
+      <li><a href="#products">Pendants</a></li>
+      <li><a href="#products">Bracelets</a></li>
+      <li><a href="#products">Sets</a></li>
+    </ul>
+    <div class="nav-icons">
+      <button onclick="toggleSearch()" title="Search">⌕</button>
+      <button onclick="openCart()" title="Cart" style="position:relative">
+        🛍
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+      <div class="hamburger" id="hamburger" onclick="toggleMobile()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     MAIN PAGE
+══════════════════════════════ -->
+<div id="homePage">
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="slide active">
+    <div class="slide-bg"></div>
+    <div class="slide-content">
+      <span class="slide-subtitle">New Collection 2025</span>
+      <h1 class="slide-title">Crafted for<br><em>Eternity</em></h1>
+      <p class="slide-desc">Discover our finest gold and diamond jewelry, handcrafted for those who appreciate true luxury.</p>
+      <a href="#products" class="btn-gold"><span>Explore Collection</span></a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-content">
+      <span class="slide-subtitle">Bridal Collection</span>
+      <h1 class="slide-title">Where Love<br><em>Shines</em></h1>
+      <p class="slide-desc">Exquisite bridal sets crafted with the finest gems, for your most cherished moments.</p>
+      <a href="#products" class="btn-gold"><span>View Bridal Sets</span></a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-content">
+      <span class="slide-subtitle">Gold Rings</span>
+      <h1 class="slide-title">Timeless<br><em>Elegance</em></h1>
+      <p class="slide-desc">Each ring tells a story. Find the perfect piece that speaks to your soul.</p>
+      <a href="#products" class="btn-gold"><span>Shop Rings</span></a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-content">
+      <span class="slide-subtitle">Diamond Pendants</span>
+      <h1 class="slide-title">Pure<br><em>Brilliance</em></h1>
+      <p class="slide-desc">Luminous diamonds set in 22k gold — a testament to unmatched craftsmanship.</p>
+      <a href="#products" class="btn-gold"><span>Shop Pendants</span></a>
+    </div>
+  </div>
+  <div class="slide">
+    <div class="slide-bg"></div>
+    <div class="slide-content">
+      <span class="slide-subtitle">Limited Edition</span>
+      <h1 class="slide-title">Beyond<br><em>Ordinary</em></h1>
+      <p class="slide-desc">Rare, limited-edition pieces curated for the discerning collector.</p>
+      <a href="#products" class="btn-gold"><span>View Limited Pieces</span></a>
+    </div>
+  </div>
+
+  <div class="hero-arrows">
+    <button class="arrow-btn" onclick="changeSlide(-1)">‹</button>
+    <button class="arrow-btn" onclick="changeSlide(1)">›</button>
+  </div>
+  <div class="hero-dots" id="heroDots"></div>
+</section>
+
+<!-- FEATURED PRODUCTS -->
+<section class="products-section reveal" id="products">
+  <div class="section-header-center">
+    <span class="section-tag">Our Collection</span>
+    <h2 class="section-title">Featured <em>Pieces</em></h2>
+    <div class="section-divider" style="margin:1.2rem auto 2.5rem"></div>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- FULL GALLERY -->
+<section class="gallery-section" id="gallery">
+  <div class="section-header-center reveal">
+    <span class="section-tag">Visual Journey</span>
+    <h2 class="section-title">Jewelry <em>Gallery</em></h2>
+    <div class="section-divider" style="margin:1.2rem auto 2.5rem"></div>
+  </div>
+  <div class="masonry" id="galleryGrid"></div>
+</section>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-arrow lb-prev" onclick="lbNav(-1)">‹</button>
+  <img src="" alt="" class="lightbox-img" id="lbImg">
+  <button class="lb-arrow lb-next" onclick="lbNav(1)">›</button>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-section reveal" id="categories">
+  <div class="section-header-center" style="margin-bottom:3rem">
+    <span class="section-tag">Browse By</span>
+    <h2 class="section-title">Shop by <em>Category</em></h2>
+    <div class="section-divider" style="margin:1.2rem auto 0"></div>
+  </div>
+  <div class="categories-grid">
+    <div class="cat-card"><div class="cat-card-bg"></div><div class="cat-card-content"><div class="cat-name">Rings</div><div class="cat-count">48 Pieces</div><div class="cat-arrow">→</div></div></div>
+    <div class="cat-card"><div class="cat-card-bg"></div><div class="cat-card-content"><div class="cat-name">Earrings</div><div class="cat-count">62 Pieces</div><div class="cat-arrow">→</div></div></div>
+    <div class="cat-card"><div class="cat-card-bg"></div><div class="cat-card-content"><div class="cat-name">Pendants</div><div class="cat-count">35 Pieces</div><div class="cat-arrow">→</div></div></div>
+    <div class="cat-card"><div class="cat-card-bg"></div><div class="cat-card-content"><div class="cat-name">Bracelets</div><div class="cat-count">29 Pieces</div><div class="cat-arrow">→</div></div></div>
+    <div class="cat-card"><div class="cat-card-bg"></div><div class="cat-card-content"><div class="cat-name">Sets</div><div class="cat-count">18 Pieces</div><div class="cat-arrow">→</div></div></div>
+  </div>
+</section>
+
+<!-- SPECIAL OFFER -->
+<section class="offer-section">
+  <div class="reveal">
+    <div class="offer-badge">✦ Limited Time Offer ✦</div>
+    <h2 class="offer-title">Eid Collection</h2>
+    <span class="offer-discount">30% OFF</span>
+    <p class="offer-desc">On all bridal sets and complete jewelry collections. Use code <strong style="color:var(--gold)">EID2025</strong> at checkout.</p>
+    <div class="offer-timer">
+      <div class="timer-unit"><span class="timer-num" id="timerH">00</span><span class="timer-label">Hours</span></div>
+      <div class="timer-unit"><span class="timer-num" style="color:var(--cream);opacity:.4">:</span></div>
+      <div class="timer-unit"><span class="timer-num" id="timerM">00</span><span class="timer-label">Minutes</span></div>
+      <div class="timer-unit"><span class="timer-num" style="color:var(--cream);opacity:.4">:</span></div>
+      <div class="timer-unit"><span class="timer-num" id="timerS">00</span><span class="timer-label">Seconds</span></div>
+    </div>
+    <a href="#products" class="btn-gold"><span>Shop the Sale</span></a>
+  </div>
+</section>
+
+<!-- MAP SECTION -->
+<section class="map-section reveal">
+  <div class="map-grid">
+    <div class="reveal-left">
+      <span class="section-tag">Visit Us</span>
+      <h2 class="section-title">Find Our <em>Store</em></h2>
+      <div class="section-divider"></div>
+      <div class="store-info">
+        <div class="info-item"><div class="info-icon">📍</div><div><div class="info-label">Address</div><div class="info-text">Shop 12, Dolmen Mall Clifton,<br>Block 4 Clifton, Karachi 75600, Pakistan</div></div></div>
+        <div class="info-item"><div class="info-icon">📞</div><div><div class="info-label">Phone</div><div class="info-text">+92 300 1234567<br>+92 21 35123456</div></div></div>
+        <div class="info-item"><div class="info-icon">🕐</div><div><div class="info-label">Opening Hours</div><div class="info-text">Monday – Saturday: 10:00 AM – 9:00 PM<br>Sunday: 12:00 PM – 8:00 PM</div></div></div>
+        <div class="info-item"><div class="info-icon">✉</div><div><div class="info-label">Email</div><div class="info-text">info@tesoro.pk</div></div></div>
+      </div>
+    </div>
+    <div class="reveal-right">
+      <div class="map-wrap">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3619.8440025887615!2d67.03073517537!3d24.81263884477!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33e29eb0e0b45%3A0x96a81dc82e09bf80!2sDolmen%20Mall%20Clifton!5e0!3m2!1sen!2s!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section reveal">
+  <div style="max-width:600px;margin:0 auto;text-align:center">
+    <span class="section-tag">Stay Connected</span>
+    <h2 class="section-title">Join Our <em>World</em></h2>
+    <div class="section-divider" style="margin:1.2rem auto 1.5rem"></div>
+    <p style="font-size:.85rem;opacity:.6;margin-bottom:2rem;letter-spacing:.03em">Subscribe to receive exclusive offers, new arrivals, and styling inspiration.</p>
+    <form class="newsletter-form" onsubmit="subscribeNewsletter(event)">
+      <input type="email" placeholder="Your email address" required>
+      <button type="submit">Subscribe ✦</button>
+    </form>
+    <p class="newsletter-note">We respect your privacy. Unsubscribe at any time.</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="logo" onclick="showHome()">TESORO<span>.</span></a>
+      <p>Crafting timeless jewelry since 1998. Every piece tells a story of love, craftsmanship, and heritage from the heart of Pakistan.</p>
+      <div class="social-links">
+        <a class="social-btn" href="#" title="Instagram">📷</a>
+        <a class="social-btn" href="#" title="Facebook">f</a>
+        <a class="social-btn" href="#" title="Twitter">𝕏</a>
+        <a class="social-btn" href="#" title="Pinterest">𝐏</a>
+        <a class="social-btn" href="#" title="WhatsApp">💬</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Collections</h4>
+      <ul>
+        <li><a href="#products">Gold Rings</a></li>
+        <li><a href="#products">Diamond Sets</a></li>
+        <li><a href="#products">Bridal Collection</a></li>
+        <li><a href="#products">Earrings</a></li>
+        <li><a href="#products">Pendants</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Customer Care</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Care Instructions</a></li>
+        <li><a href="#">Returns Policy</a></li>
+        <li><a href="#">Track Order</a></li>
+        <li><a href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">Our Story</a></li>
+        <li><a href="#">Craftsmanship</a></li>
+        <li><a href="#">Sustainability</a></li>
+        <li><a href="#">Press</a></li>
+        <li><a href="#">Careers</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2025 Tesoro Jewelry Pakistan. All Rights Reserved.</p>
+    <div class="payment-icons">
+      <div class="payment-icon">VISA</div>
+      <div class="payment-icon">MC</div>
+      <div class="payment-icon">JCB</div>
+      <div class="payment-icon">COD</div>
+    </div>
+  </div>
+</footer>
+
+</div><!-- /homePage -->
+
+<!-- PRODUCT PAGE -->
+<div class="page" id="productPage">
+  <div class="page-nav">
+    <button class="back-btn" onclick="closePage('productPage')">← Back to Collection</button>
+    <span style="font-size:.75rem;opacity:.4;letter-spacing:.08em">/ Product Detail</span>
+  </div>
+  <div class="product-detail">
+    <div class="product-gallery">
+      <img src="" alt="" class="main-img" id="detailMainImg">
+      <div class="thumb-strip" id="thumbStrip"></div>
+    </div>
+    <div class="product-detail-info">
+      <span class="section-tag" id="detailTag">Gold Ring</span>
+      <h1 id="detailName">Product Name</h1>
+      <div class="product-detail-price" id="detailPrice">Rs. 45,000</div>
+      <p class="product-detail-desc">This exquisite piece is crafted from 22k gold, featuring hand-set diamonds with meticulous attention to detail. Each gemstone is carefully selected for its brilliance and clarity, ensuring a truly unique treasure that will be cherished for generations.</p>
+      <div class="size-selector">
+        <span class="selector-label">Ring Size</span>
+        <div class="size-options">
+          <button class="size-opt" onclick="selectSize(this)">6</button>
+          <button class="size-opt selected" onclick="selectSize(this)">7</button>
+          <button class="size-opt" onclick="selectSize(this)">8</button>
+          <button class="size-opt" onclick="selectSize(this)">9</button>
+          <button class="size-opt" onclick="selectSize(this)">10</button>
+        </div>
+      </div>
+      <div class="qty-selector">
+        <span class="selector-label">Quantity</span>
+        <div class="qty-wrap">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <input type="number" class="qty-input" value="1" min="1" max="10" id="qtyInput">
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+      <button class="add-full-btn" onclick="addToCartFromDetail()">Add to Cart ✦</button>
+      <div style="display:flex;gap:1rem">
+        <div style="font-size:.75rem;opacity:.5;display:flex;align-items:center;gap:.4rem">✓ Authentic 22k Gold</div>
+        <div style="font-size:.75rem;opacity:.5;display:flex;align-items:center;gap:.4rem">✓ Free Delivery</div>
+      </div>
+    </div>
+  </div>
+  <div style="padding:0 5% 4rem">
+    <div class="ornament"><div class="ornament-line"></div><div class="ornament-center">✦ Related Pieces ✦</div><div class="ornament-line" style="background:linear-gradient(to left,transparent,var(--border))"></div></div>
+    <div class="products-grid" id="relatedProducts" style="max-width:100%"></div>
+  </div>
+</div>
+
+<!-- CART PAGE -->
+<div class="page" id="cartPage">
+  <div class="page-nav">
+    <button class="back-btn" onclick="closePage('cartPage')">← Continue Shopping</button>
+    <span style="font-size:.75rem;opacity:.4;letter-spacing:.08em">/ Shopping Cart</span>
+  </div>
+  <div class="cart-content">
+    <div style="margin-bottom:2.5rem">
+      <span class="section-tag">Your Selections</span>
+      <h2 class="section-title">Shopping <em>Cart</em></h2>
+      <div class="section-divider"></div>
+    </div>
+    <div class="cart-grid">
+      <div>
+        <div class="cart-items-list" id="cartItemsList">
+          <div style="text-align:center;padding:4rem 0;opacity:.4;font-size:.9rem;letter-spacing:.06em" id="emptyCart">Your cart is empty</div>
+        </div>
+      </div>
+      <div class="order-summary">
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:400;margin-bottom:1.5rem;color:var(--gold)">Order Summary</h3>
+        <div class="summary-row"><span>Subtotal</span><span id="subtotal">Rs. 0</span></div>
+        <div class="summary-row"><span>Delivery</span><span style="color:var(--gold)">Free</span></div>
+        <div class="summary-row"><span>Discount</span><span id="discountDisplay">— </span></div>
+        <div class="summary-total"><span>Total</span><span id="totalPrice" style="color:var(--gold)">Rs. 0</span></div>
+        <button class="checkout-btn" onclick="checkout()">Proceed to Checkout ✦</button>
+        <p style="font-size:.7rem;opacity:.4;text-align:center;margin-top:1rem;letter-spacing:.04em">Secure checkout · Free returns · COD available</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ─── DATA ────────────────────────────────────────
+const UNSPLASH_JEWELRY = [
+  'photo-1515562141207-7a88fb7ce338',
+  'photo-1573408301185-9519f94816ca',
+  'photo-1599643478518-a784e5dc4c8f',
+  'photo-1611652022419-a9419f74343d',
+  'photo-1602173574767-37ac01994b2a',
+  'photo-1535632066927-ab7c9ab60908',
+  'photo-1629224316810-9d8805b95e76',
+  'photo-1506630448388-4e683c67ddb0',
+  'photo-1601821765780-754fa98637c1',
+  'photo-1547996160-81dfa63595aa',
+  'photo-1583292650898-7d22cd27ca6f',
+  'photo-1605100804763-247f67b3557e',
+  'photo-1620756235153-c92f56b6c2eb',
+  'photo-1439405326854-014607f694d7',
+  'photo-1645093484-49e67a09df77',
+  'photo-1697542491046-cd09bebbf97b',
+  'photo-1718456905462-f99a38cec0cb',
+  'photo-1532187863486-abf9dbad1b69',
+  'photo-1617038260897-41a1f14a8ca0',
+  'photo-1490902931801-d6f80ca94fe4',
+  'photo-1668168459085-90e7e5ed8b45',
+  'photo-1583292650898-7d22cd27ca6f',
+  'photo-1588444650733-d0f3af653834',
+  'photo-1614792028854-f37e05e5b741',
+  'photo-1631982690223-8aa609d56f9b',
+];
+
+const productData = [
+  {name:'Celestial Diamond Ring',tag:'Gold Ring',price:'Rs. 78,500',old:'Rs. 95,000',img:0,img2:1},
+  {name:'Royal Pearl Necklace',tag:'Necklace',price:'Rs. 1,24,000',old:'',img:2,img2:3},
+  {name:'Emerald Drop Earrings',tag:'Earrings',price:'Rs. 55,000',old:'Rs. 68,000',img:4,img2:5},
+  {name:'Bridal Zircon Set',tag:'Bridal Set',price:'Rs. 2,45,000',old:'',img:6,img2:7},
+  {name:'Rose Gold Bangle',tag:'Bracelet',price:'Rs. 42,500',old:'Rs. 51,000',img:8,img2:9},
+  {name:'Vintage Filigree Pendant',tag:'Pendant',price:'Rs. 33,000',old:'',img:10,img2:11},
+  {name:'Sapphire Cluster Ring',tag:'Gold Ring',price:'Rs. 92,000',old:'Rs. 1,10,000',img:12,img2:13},
+  {name:'Polki Chandelier Earrings',tag:'Earrings',price:'Rs. 67,500',old:'',img:14,img2:0},
+  {name:'Diamond Solitaire Ring',tag:'Gold Ring',price:'Rs. 1,85,000',old:'',img:1,img2:2},
+  {name:'Gold Coin Pendant',tag:'Pendant',price:'Rs. 28,000',old:'Rs. 35,000',img:3,img2:4},
+  {name:'Kundan Choker Set',tag:'Bridal Set',price:'Rs. 1,95,000',old:'',img:5,img2:6},
+  {name:'Floral Stud Earrings',tag:'Earrings',price:'Rs. 22,500',old:'',img:7,img2:8},
+];
+
+function imgURL(id, w=600){
+  return `https://images.unsplash.com/${UNSPLASH_JEWELRY[id]}?w=${w}&q=75&auto=format`;
+}
+
+// ─── CART STATE ──────────────────────────────────
+let cart = [];
+
+// ─── LOADER ──────────────────────────────────────
+window.addEventListener('load', () => {
+  setTimeout(()=>{
+    document.getElementById('loader').classList.add('hide');
+    setTimeout(()=>{ document.getElementById('loader').style.display='none'; },600);
+  }, 2000);
+});
+
+// ─── CURSOR ──────────────────────────────────────
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cursor.style.transform=`translate(${mx-6}px,${my-6}px)`;
+});
+(function animRing(){
+  rx+=(mx-rx)*.12; ry+=(my-ry)*.12;
+  ring.style.transform=`translate(${rx-18}px,${ry-18}px)`;
+  requestAnimationFrame(animRing);
+})();
+
+// ─── NAVBAR ──────────────────────────────────────
+window.addEventListener('scroll', ()=>{
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ─── MOBILE MENU ─────────────────────────────────
+function toggleMobile(){
+  document.getElementById('mobileMenu').classList.toggle('open');
+  document.getElementById('overlay').classList.toggle('show');
+}
+function closeMobile(){
+  document.getElementById('mobileMenu').classList.remove('open');
+  document.getElementById('overlay').classList.remove('show');
+}
+
+// ─── SEARCH ──────────────────────────────────────
+function toggleSearch(){
+  document.getElementById('searchOverlay').classList.toggle('open');
+  if(document.getElementById('searchOverlay').classList.contains('open'))
+    document.getElementById('searchInput').focus();
+}
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ document.getElementById('searchOverlay').classList.remove('open'); closeLightbox(); } });
+
+// ─── HERO SLIDER ─────────────────────────────────
+let currentSlide=0;
+const slides = document.querySelectorAll('.slide');
+const dotsContainer = document.getElementById('heroDots');
+slides.forEach((_,i)=>{
+  const d = document.createElement('button');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goSlide(i);
+  dotsContainer.appendChild(d);
+});
+function goSlide(n){
+  slides[currentSlide].classList.remove('active');
+  dotsContainer.children[currentSlide].classList.remove('active');
+  currentSlide=(n+slides.length)%slides.length;
+  slides[currentSlide].classList.add('active');
+  dotsContainer.children[currentSlide].classList.add('active');
+}
+function changeSlide(d){ goSlide(currentSlide+d); }
+let heroTimer = setInterval(()=>changeSlide(1), 5500);
+document.querySelector('.hero').addEventListener('mouseenter',()=>clearInterval(heroTimer));
+document.querySelector('.hero').addEventListener('mouseleave',()=>{ heroTimer=setInterval(()=>changeSlide(1),5500); });
+
+// ─── PRODUCTS GRID ────────────────────────────────
+function buildProductCard(p, i, container){
+  const card = document.createElement('div');
+  card.className='product-card tilt reveal';
+  card.style.transitionDelay=`${(i%4)*0.1}s`;
+  card.innerHTML=`
+    <div class="product-img-wrap">
+      <img src="${imgURL(p.img)}" alt="${p.name}" loading="lazy">
+      <img src="${imgURL(p.img2)}" alt="" class="img-hover" loading="lazy">
+      <div class="product-actions">
+        <button class="add-cart-btn" onclick="event.stopPropagation();addToCart(${i})">Add to Cart</button>
+      </div>
+    </div>
+    <div class="product-info">
+      <div class="product-tag">${p.tag}</div>
+      <div class="product-name">${p.name}</div>
+      <div class="product-price">${p.old?`<span class="price-old">${p.old}</span>`:''}${p.price}</div>
+    </div>`;
+  card.addEventListener('click', ()=>openProduct(i));
+  initTilt(card);
+  container.appendChild(card);
+}
+
+const grid = document.getElementById('productsGrid');
+productData.forEach((p,i)=>buildProductCard(p,i,grid));
+
+// ─── 3D TILT ─────────────────────────────────────
+function initTilt(card){
+  card.addEventListener('mousemove',e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=`perspective(1000px) rotateY(${x*10}deg) rotateX(${-y*10}deg) scale(1.02)`;
+  });
+  card.addEventListener('mouseleave',()=>{ card.style.transform='perspective(1000px) rotateY(0) rotateX(0) scale(1)'; });
+}
+
+// ─── GALLERY ─────────────────────────────────────
+const galleryImgs = [];
+for(let i=0;i<37;i++) galleryImgs.push(UNSPLASH_JEWELRY[i%UNSPLASH_JEWELRY.length]);
+let lbIndex=0;
+const galleryGrid = document.getElementById('galleryGrid');
+galleryImgs.forEach((id,i)=>{
+  const item = document.createElement('div');
+  item.className='masonry-item reveal';
+  item.style.transitionDelay=`${(i%5)*0.06}s`;
+  const img = document.createElement('img');
+  img.src=`https://images.unsplash.com/${id}?w=400&q=70&auto=format`;
+  img.alt='Jewelry piece';
+  img.loading='lazy';
+  item.appendChild(img);
+  item.addEventListener('click',()=>openLightbox(i));
+  galleryGrid.appendChild(item);
+});
+
+function openLightbox(i){
+  lbIndex=i;
+  document.getElementById('lbImg').src=`https://images.unsplash.com/${galleryImgs[i]}?w=1200&q=85&auto=format`;
+  document.getElementById('lightbox').classList.add('open');
+}
+function closeLightbox(){ document.getElementById('lightbox').classList.remove('open'); }
+function lbNav(d){ lbIndex=(lbIndex+d+galleryImgs.length)%galleryImgs.length; openLightbox(lbIndex); }
+
+// ─── CART ────────────────────────────────────────
+function addToCart(index){
+  const p = productData[index];
+  const existing = cart.find(c=>c.index===index);
+  if(existing) existing.qty++;
+  else cart.push({index,name:p.name,price:p.price,img:p.img,qty:1});
+  updateCartBadge();
+  showToast(`✦ ${p.name} added`);
+}
+
+function updateCartBadge(){
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  const badge = document.getElementById('cartBadge');
+  badge.textContent=total;
+  badge.style.transform='scale(1.4)';
+  setTimeout(()=>badge.style.transform='',300);
+}
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2800);
+}
+
+// ─── PRODUCT PAGE ────────────────────────────────
+let currentProductIndex = 0;
+function openProduct(i){
+  currentProductIndex=i;
+  const p=productData[i];
+  const imgs=[p.img,p.img2,(p.img+2)%UNSPLASH_JEWELRY.length,(p.img+4)%UNSPLASH_JEWELRY.length];
+  document.getElementById('detailMainImg').src=imgURL(imgs[0],800);
+  document.getElementById('detailTag').textContent=p.tag;
+  document.getElementById('detailName').textContent=p.name;
+  document.getElementById('detailPrice').textContent=p.price;
+  const strip=document.getElementById('thumbStrip');
+  strip.innerHTML='';
+  imgs.forEach((id,ti)=>{
+    const t=document.createElement('img');
+    t.src=imgURL(id,150);
+    t.className='thumb'+(ti===0?' active':'');
+    t.onclick=()=>{ document.getElementById('detailMainImg').src=imgURL(id,800); strip.querySelectorAll('.thumb').forEach(x=>x.classList.remove('active')); t.classList.add('active'); };
+    strip.appendChild(t);
+  });
+  // related
+  const rel=document.getElementById('relatedProducts');
+  rel.innerHTML='';
+  const related=productData.filter((_,ri)=>ri!==i).slice(0,4);
+  related.forEach((rp,ri)=>buildProductCard(rp,productData.indexOf(rp),rel));
+  document.getElementById('qtyInput').value=1;
+  openPage('productPage');
+}
+
+function addToCartFromDetail(){
+  const qty=parseInt(document.getElementById('qtyInput').value)||1;
+  for(let q=0;q<qty;q++) addToCart(currentProductIndex);
+  showToast('✦ Added to cart!');
+}
+
+function selectSize(btn){
+  btn.closest('.size-options').querySelectorAll('.size-opt').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function changeQty(d){
+  const inp=document.getElementById('qtyInput');
+  inp.value=Math.max(1,Math.min(10,(parseInt(inp.value)||1)+d));
+}
+
+// ─── CART PAGE ────────────────────────────────────
+function openCart(){
+  renderCart();
+  openPage('cartPage');
+}
+
+function renderCart(){
+  const list=document.getElementById('cartItemsList');
+  const empty=document.getElementById('emptyCart');
+  if(cart.length===0){
+    list.innerHTML='';
+    list.appendChild(empty);
+    empty.style.display='block';
+    document.getElementById('subtotal').textContent='Rs. 0';
+    document.getElementById('totalPrice').textContent='Rs. 0';
+    return;
+  }
+  empty.style.display='none';
+  list.innerHTML='';
+  let total=0;
+  cart.forEach((item,idx)=>{
+    const raw=parseInt(item.price.replace(/[^\d]/g,''));
+    total+=raw*item.qty;
+    const row=document.createElement('div');
+    row.className='cart-item';
+    row.innerHTML=`
+      <img src="${imgURL(item.img,200)}" alt="">
+      <div>
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">${item.price}</div>
+        <div style="font-size:.75rem;opacity:.45;margin-top:.3rem">Qty: ${item.qty}</div>
+      </div>
+      <button class="cart-remove" onclick="removeItem(${idx},this.closest('.cart-item'))">✕</button>`;
+    list.appendChild(row);
+  });
+  const fmt=n=>'Rs. '+n.toLocaleString('en-PK');
+  document.getElementById('subtotal').textContent=fmt(total);
+  document.getElementById('totalPrice').textContent=fmt(total);
+}
+
+function removeItem(idx, el){
+  el.classList.add('removing');
+  setTimeout(()=>{ cart.splice(idx,1); updateCartBadge(); renderCart(); },400);
+}
+
+function checkout(){
+  showToast('✦ Redirecting to checkout…');
+}
+
+// ─── PAGE NAVIGATION ─────────────────────────────
+function openPage(id){
+  document.getElementById(id).classList.add('open');
+  window.scrollTo(0,0);
+}
+function closePage(id){
+  document.getElementById(id).classList.remove('open');
+}
+function showHome(){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('open'));
+}
+
+// ─── COUNTDOWN TIMER ─────────────────────────────
+(function timer(){
+  const end = new Date();
+  end.setHours(end.getHours()+23,end.getMinutes()+47,end.getSeconds()+15);
+  setInterval(()=>{
+    const now=new Date();
+    const diff=Math.max(0,end-now);
+    const h=Math.floor(diff/3600000);
+    const m=Math.floor((diff%3600000)/60000);
+    const s=Math.floor((diff%60000)/1000);
+    document.getElementById('timerH').textContent=String(h).padStart(2,'0');
+    document.getElementById('timerM').textContent=String(m).padStart(2,'0');
+    document.getElementById('timerS').textContent=String(s).padStart(2,'0');
+  },1000);
+})();
+
+// ─── NEWSLETTER ──────────────────────────────────
+function subscribeNewsletter(e){
+  e.preventDefault();
+  showToast('✦ Thank you for subscribing!');
+  e.target.reset();
+}
+
+// ─── SCROLL REVEAL ───────────────────────────────
+const revealObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add('visible');
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+
+function observeAll(){
+  document.querySelectorAll('.reveal,.reveal-left,.reveal-right').forEach(el=>{
+    revealObserver.observe(el);
+  });
+}
+observeAll();
+
+// Re-observe when product page opens
+document.querySelectorAll('.page').forEach(page=>{
+  const mo=new MutationObserver(()=>observeAll());
+  mo.observe(page,{attributes:true,attributeFilter:['class']});
+});
+</script>
+</body>
+</html>
